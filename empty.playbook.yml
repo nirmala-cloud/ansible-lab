@@ -1,0 +1,10 @@
+---
+-  name: Create a empty file
+   hosts: nodes
+   become: yes
+
+   tasks: 
+     - name: Create a empty file
+       file:
+          path: /tmp/hello.txt
+          state: touch

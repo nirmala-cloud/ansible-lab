@@ -1,0 +1,37 @@
+---
+-  name: loop with template
+   hosts: nodes
+   become: yes
+
+   vars:
+        package_name: nginx
+        nginx_configs:
+           - name: app1
+             port: 8080
+           - name: app2
+             port: 9090
+   
+   tasks: 
+     - name: install nginx
+       dnf:
+         name: "{{ package_name }}"
+         state: present
+
+     - name: create config file
+       template:
+          src: conf.nginx.j2
+          dest: "/etc/nginx/{{ item.name }}.conf"
+       loop: "{{ nginx_configs }}"
+       notify: restart nginx
+
+     - name: start nginx
+       service: 
+            name: "{{ package_name }}"
+            state: started
+            enabled: yes
+
+   handlers:
+        - name: restart nginx
+          service:
+               name: nginx
+               state: restarted

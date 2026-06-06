@@ -1,0 +1,11 @@
+0
+---
+-  name: create a file
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: create a file
+       copy: 
+          dest: /tmp/hello.txt
+          content: Hello from ansible

@@ -1,0 +1,16 @@
+---
+-  name: install nginx
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: install nginx
+       shell: rpm -q nginx
+       register: result
+       ignore_errors: yes
+
+     - name: install nginx
+       dnf: 
+         name: nginx
+         state: present
+       when: result.rc != 0

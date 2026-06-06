@@ -1,0 +1,19 @@
+---
+-  name: create user if username is admin
+   hosts: nodes
+   become: yes
+
+   vars: 
+     users:
+            - devuser
+            - tester
+            - admin
+
+   tasks:
+
+     - name: create user if user name is admin
+       user:
+          name: "{{ item }}"
+          state: present
+       loop: "{{ users }}"
+       when: item == "admin"

@@ -1,0 +1,24 @@
+---
+-  name: install packages
+   hosts: nodes
+   become: yes
+
+   vars:
+      packages: 
+                - git
+                - curl
+                - httpd
+
+   tasks: 
+     - name: install packages
+       shell: rpm -q "{{ item }}"
+       register: result
+       ignore_errors: yes
+       loop: "{{ packages }}"
+
+     - name: install packages
+       dnf:
+         name: "{{ item.item }}"
+         state: present
+       loop: "{{ result.results }}"
+       when: item.rc != 0

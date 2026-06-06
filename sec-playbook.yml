@@ -1,0 +1,11 @@
+---
+-  name: Start and enable nginx
+   hosts: nodes
+   become: yes
+
+   tasks:
+      - name: Start and enable nginx package
+        service:
+            name: nginx
+            state: started
+            enabled: yes

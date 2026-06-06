@@ -1,0 +1,42 @@
+---
+-  name: Setup Server
+   hosts: nodes
+   become: yes
+
+   vars:
+      packages: 
+                - git
+                - curl
+                - nginx
+      users: 
+             - devuser
+             - tester
+      file_name: /tmp/loop.txt
+      message: "loop practice completed"
+
+   tasks:
+
+     - name: install packages
+       dnf: 
+          name: "{{ item }}"
+          state: present
+       loop: "{{ packages }}"
+
+     - name: create users
+       user:
+           name: "{{ item }}"
+           state: present
+       loop: "{{ users }}"
+      
+     - name: create file with content
+       copy:
+          dest: "{{ file_name }}"
+          content: "{{ message }}"
+       
+
+     - name: start and enable nginx
+       service:
+            name: nginx
+            state: started
+            enabled: yes
+

@@ -1,0 +1,11 @@
+---
+-  name: install nginx on hostname
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: install nginx on hostname
+       dnf: 
+          name: nginx
+          state: present
+       when: inventory_hostname == "192.168.0.109"

@@ -1,0 +1,62 @@
+---
+-  name: setup server
+   hosts: nodes
+   become: yes
+
+   vars:
+      packages:
+                - nginx
+                - git
+ 
+
+      users:  
+              - nimmi
+              - pammi
+
+      files:
+          - name: /opt/app3.txt
+            content: app3 is ready
+          - name: /opt/app4.txt
+            content: app4 is ready
+
+   tasks:
+     - name: install nginxt
+       dnf:
+         name: "{{ item }}"
+         state: present
+       loop: "{{ packages }}"
+       when: ansible_os_family == "RedHat"
+
+     - name: create users
+       user:
+          name: "{{ item }}"
+          state: present
+       loop: "{{ users }}"
+
+     - name: create directory
+       file:
+          path: /opt/project
+          state: directory
+
+     - name: copy host files
+       copy:
+         src: /etc/hosts
+         dest: /opt/project/hosts_backup
+
+     - name: create files
+       copy:
+         dest: "{{ item.name }}"
+         content: "{{ item. content }}"
+       loop: "{{ files }}"
+       notify: restart nginx
+
+     - name: start and enable nginx
+       service:
+           name: nginx
+           state: started
+           enabled: yes
+   handlers:
+     - name: restart nginx
+       service:
+           name: nginx
+           state: restarted

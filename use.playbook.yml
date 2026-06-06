@@ -1,0 +1,19 @@
+---
+-  name:
+   hosts: nodes
+   become: yes
+
+   vars: 
+     users: 
+           - devuser
+           - tester
+           - admin
+
+   tasks:
+     - name: create users
+       user: 
+         name: "{{ item }}"
+         state: present
+       loop: "{{ users }}"
+       when: item != "admin"
+         

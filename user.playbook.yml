@@ -1,0 +1,10 @@
+---
+-  name: Create nimmi user
+   hosts: nodes
+   become: yes
+
+   tasks:
+      - name: Create nimmi user
+        user:
+            name: nimmi
+            state: present

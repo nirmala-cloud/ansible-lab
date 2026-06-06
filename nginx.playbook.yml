@@ -1,0 +1,16 @@
+---
+-  name: install git  if it is not installed
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: check git
+       shell: rpm -q git
+       register: result
+       ignore_errors: yes
+       
+     - name: install git
+       dnf:
+         name: git
+         state: present
+       when: result.rc != 0

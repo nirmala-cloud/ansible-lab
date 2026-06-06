@@ -1,0 +1,12 @@
+---
+-  name: Install git and curl 
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: Install git and curl package
+       dnf:
+          name: 
+            - git
+            - curl
+          state: present 

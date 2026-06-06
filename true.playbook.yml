@@ -1,0 +1,15 @@
+---
+-  name: create user if username is tester
+   hosts: nodes
+   become: yes
+ 
+   vars:
+     user_name: tester
+
+   tasks:
+
+     - name: create user if username is tester
+       user: 
+         name: "{{user_name }}"
+         state: present
+         when: var == true

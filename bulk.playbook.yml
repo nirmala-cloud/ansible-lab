@@ -1,0 +1,31 @@
+---
+-  name: Setup server
+   hosts: nodes
+   become: yes
+  
+   tasks:
+     - name: Install nginx, git and curl
+       dnf:
+          name: 
+            - nginx 
+            -  git
+            - curl
+          state: present
+
+     - name: Create devops user
+       user:
+          user: devops
+          state: present
+
+     - name: Create a empty file
+       file: 
+           path: /tmp/hello.txt
+           state: touch
+
+     - name: Start and enable service
+       service:
+              name: nginx
+              state: started
+              enabled: yes
+
+

@@ -1,0 +1,30 @@
+---
+-  name: Setup Server
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: Install nginx and git
+       dnf: 
+         name: 
+              - git
+              - nginx
+         state: present
+
+     - name: create a user 
+       user:
+         name: tester
+         state: present
+
+     - name: create a file with content
+       copy:
+         dest: /tmp/test.txt
+         content: "This is a test file"
+
+     - name: start and enable service
+       service:
+            name: nginx
+            state: started
+            enabled: yes
+  
+

@@ -1,0 +1,22 @@
+---
+-  name: setup server
+   hosts: nodes
+   become: yes
+
+   vars:
+      username: tester
+      file_path: /tmp/demo.txt 
+      message: "Welcome to {{ username}}"
+
+   tasks:
+
+     - name: create a user
+       user:
+           name: "{{ username }}"
+           state: present
+
+     - name: create file with content
+       copy:
+         dest: "{{ file_path }}"
+         content: "{{ message }}"
+   

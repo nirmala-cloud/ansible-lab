@@ -1,0 +1,54 @@
+---
+-  name: setup server
+   hosts: nodes
+   become: yes
+
+   vars:
+     packages:
+              - nginx
+              - git
+
+     users:
+             - dev
+             - test
+
+     files:
+       - name: /opt/app1.txt
+         content: App1 running
+       - name: /opt/app1.txt
+         content: App2 is running
+
+   tasks:
+     - name: install packages
+       dnf:
+           name: "{{ item }}"
+           state: present
+       loop: "{{ packages }}"
+       when: ansible_os_family == "RedHat"
+       
+
+     - name: start and enable nginx
+       service:
+           name: nginx
+           state: started
+           enabled: yes
+
+     - name: create users
+       user:
+         name: "{{ item }}"
+         state: present
+       loop: "{{ users }}"
+
+     - name: create files
+       copy: 
+           dest: "{{ item.name }}"
+           content: "{{ item.content }}"
+       loop: "{{ files }}"
+       notify: restart nginx
+ 
+   handlers:
+       - name: restart nginx
+         service:
+            name: nginx
+            state: restarted
+            

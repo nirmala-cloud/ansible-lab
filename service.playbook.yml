@@ -1,0 +1,11 @@
+---
+-  name: start nginx 
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: start nginx
+       service:
+            name: nginx
+            state: started
+            enabled: yes

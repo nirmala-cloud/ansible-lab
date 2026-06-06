@@ -1,0 +1,11 @@
+---
+-  name: create file with content
+   hosts: nodes
+   become: yes
+
+tasks:
+  -  name: create file with content
+     copy: 
+        dest: tmp/hello1.txt
+        content: "This is test file"
+    

@@ -1,0 +1,10 @@
+---
+-  name: install git
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: install git
+       dnf:
+         name: git
+         state: present

@@ -1,0 +1,36 @@
+---
+-  name: setup server
+   hosts: nodes
+   become: yes
+
+   vars:
+       packages: 
+                 - nginx
+                 - git
+       user_name: devuser
+       file_path: /tmp/project.txt
+       message: "Welcome {{ user_name }}
+                 Deployment successful"
+   
+   tasks:
+
+     - name: install packages
+       dnf:
+         name: "{{ packages }}"
+         state: present
+
+     - name: create user
+       user:
+          name: "{{ user_name }}"
+          state: present
+
+     - name: create file with content
+       copy:
+         dest: "{{ file_path }}"
+         content: "{{ message }}"
+ 
+     - name: start and enable service
+       service:
+           name: nginx
+           state: started
+           enabled: yes       

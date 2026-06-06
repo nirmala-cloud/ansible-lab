@@ -1,0 +1,11 @@
+---
+-  name: sever setup
+   hosts: nodes
+   become: yes
+
+   vars:
+      user name: tester
+      file path: tmp/demo.txt
+      message: "hello nimmi"
+
+   tasks:

@@ -1,0 +1,19 @@
+---
+-  name: create file
+   hosts: nodes
+   become: yes
+
+   vars:
+     files:
+        - path: /tmp/app.txt
+          message: " app ready "
+        - path: /tmp/db.txt
+          message: " db is ready "
+    
+   tasks:
+     - name: create file
+       copy:
+           dest: "{{ item.path }}"
+           content: "{{ item.message }}"
+       loop: "{{ files }}"
+       when: inventory_hostname == "192.168.0.109"

@@ -1,0 +1,10 @@
+---
+-  name: install nginx
+   hosts: nodes
+   become: yes
+
+   tasks: 
+     - name: install nginx
+       dnf:
+        name: nginx
+        state: present

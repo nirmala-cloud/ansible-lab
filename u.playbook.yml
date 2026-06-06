@@ -1,0 +1,16 @@
+---
+-  name: create user
+   hosts: nodes
+   become: yes
+
+   tasks:
+     - name: check user exists
+       shell: id deploy
+       register: result
+       ignore_errors: yes
+
+     - name: create user
+       user: 
+         name: deploy
+         state: present
+       when: result.rc != 0   

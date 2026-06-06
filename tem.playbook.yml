@@ -1,0 +1,14 @@
+--- 
+-  name: install nginx
+   hosts: nodes
+   become: yes
+
+   vars:
+     package_name: nginx
+    
+   tasks:
+     - name: install nginx
+       dnf:
+         name: "{{ package_name }}"
+         state: present
+       when: ansible_os_family == "Redhat"
